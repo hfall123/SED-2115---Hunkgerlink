@@ -1,5 +1,3 @@
-
-
 <style>
     body {
         background: #bcb2a9;
@@ -41,33 +39,59 @@
     <p style="color:rgb(145, 145, 145)">Temproarily save any role for later using the <b>star</b> icon</p>
     <br>
     <p><b>Positions currrently available</b></p>
-<div class="positions">
 
-    <div class="position" style="display:flex;align-items: center; gap: 200px;">
-        <span>position1</span>
-        <button stlye="margin-left:auto;">
-            <img src="photos/star.jpg" style="height:20;width:20;background: none;border:none;padding:0;">
-        </button>
+    <div class="positions">
+
+        <div class="position" style="display:flex;align-items: center; gap: 200px;">
+            <span>position1</span>
+            <button stlye="margin-left:auto;" id ="star1" onclick="fullstar1()">
+                <img src="photos/star.jpg" style="height:20;width:20;background: none;border:none;padding:0;">
+            </button>
+        </div>
+
+        <div class="position" style="display:flex;align-items: center; gap: 200px;">
+            <span>position2</span>
+            <button stlye="margin-left:auto;" id ="star2" onclick="fullstar2()">
+                <img src="photos/star.jpg" style="height:20;width:20;background: none;border:none;padding:0;">
+            </button>
+        </div>
+
+        <div class="position" style="display:flex;align-items: center; gap: 200px;">
+            <span>position3</span>
+            <button stlye="margin-left:auto;" id ="star3" onclick="fullstar3()">
+                <img src="photos/star.jpg" style="height:20;width:20;background: none;border:none;padding:0;">
+            </button>
+        </div>
+
     </div>
-
-
-    <div class="position" style="display:flex;align-items: center; gap: 200px;">
-        <span>position2</span>
-        <button stlye="margin-left:auto;">
-            <img src="photos/star.jpg" style="height:20;width:20;background: none;border:none;padding:0;">
-        </button>
-    </div>
-
-    <div class="position" style="display:flex;align-items: center; gap: 200px;">
-        <span>position3</span>
-        <button stlye="margin-left:auto;">
-            <img src="photos/star.jpg" style="height:20;width:20;background: none;border:none;padding:0;">
-        </button>
-    </div>
-
-</div>
 
     <br>
     <p><b>Favourites</b></p>
 
+    <div class="positions">
+
+        <div class="position" id = "favpos1" style="display:flex;align-items: center; gap: 200px;">
+            <span>position1</span>
+            <button stlye="margin-left:auto;" onclick="fullstar1()">
+                <img src="photos/starfull.png" style="height:20;width:20;background: none;border:none;padding:0;">
+            </button>
+        </div>
+
+        <div class="position" id = "favpos2" style="display:flex;align-items: center; gap: 200px;">
+            <span>position2</span>
+            <button stlye="margin-left:auto;" id ="star2" onclick="fullstar2()">
+                <img src="photos/starfull.png" style="height:20;width:20;background: none;border:none;padding:0;">
+            </button>
+        </div>
+
+        <div class="position" id = "favpos3" style="display:flex;align-items: center; gap: 200px;">
+            <span>position3</span>
+            <button stlye="margin-left:auto;" id ="star3" onclick="fullstar3()">
+                <img src="photos/starfull.png" style="height:20;width:20;background: none;border:none;padding:0;">
+            </button>
+        </div>
+
+    </div>
+
 </body>
+<script src="home.js"></script>
