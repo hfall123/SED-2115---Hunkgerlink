@@ -8,8 +8,6 @@
 
     .positions {
         display: flex;
-        justify-content: center;
-        flex-wrap: wrap;
         gap: 20px;
         margin: 25px 0;
     }
@@ -18,7 +16,7 @@
         width: 300px;
         padding: 10px;
         background: #f0f4e9;
-        border: 2px solid  #969f89;;
+        border: 2px solid  #969f89;
         border-radius: 12px;
         color: #020202;
         font-size: 1.1rem;
@@ -34,16 +32,35 @@
         margin-top: 5;    
     }
 
+    .apply{
+        width: 300px;
+        height:50px;
+        background: #ffffff;
+        border-radius: 12px;
+        color: #020202;
+        font-size: 1.1rem;
+        margin-top: 5px;
+        border: 2px solid  #969f89;
+    }
+
+    .star{
+        height:40;
+        width:50;
+        border: none;
+        background: #f0f4e9;
+    }
+
 </style>
 
 <body style="background-color: rgb(234, 240, 232);">
-    <div style="display: flex;background-color: rgb(255, 255, 255);align-items: center">
+    <div style="display: flex;background-color: rgb(255, 255, 255);align-items: center;height:60;width:1267;margin: -25;margin-top: -40;">
         <span>
-            <h2 style="display:inline;">hungerlink</h2>
+            <h2 style="display:inline;">&ensp;&ensp;hungerlink</h2>
         </span>
         <img src="photos/hungerlink_logo.jpe" style="height:25;width:25;">
-        <p style="color:rgb(103, 103, 103);margin-left: auto;">STUDENT VOLUNTEERING</p>
+        <p style="color:rgb(103, 103, 103);margin-left: auto;">STUDENT VOLUNTEERING&ensp;&ensp;</p>
     </div>
+    <br><br>
     <p style="color:rgb(103, 103, 103)">small actions. stronger communities</p>
     <h1>Find your place. Make a difference.</h1>
     <p style="color:rgb(145, 145, 145)">Temproarily save any role for later using the <b>star</b> icon</p>
@@ -53,76 +70,88 @@
     <div class="positions">
 
         <div class="position" >
-            <div style="display:flex;align-items: center; gap: 200px;">
-                <span>position1</span>
-                <button style="margin-left:auto;" id ="star1" onclick="fullstar1()">
-                    <img src="photos/star.jpg" style="height:20;width:20;background: none;border:none;padding:0;">
+            <div style="display:flex;align-items: center; gap: 150px;">
+                <span><h2>position1</h2></span>
+                <button style="margin-left:auto;" id ="star1" class="star" onclick="fullstar1()">
+                    <img src="photos/star.png" style="height:20;width:20;background: none;border:none;padding:0;">
                 </button>
             </div>
 
             <br>
 
-            <div class = "description" id = "desc1-role">
+            <div class = "description" id = "desc1-role" onclick="open1_role()">
                 <span>role description &ensp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;v</span>
             </div>
-            <div class = "description" id = "desc1-skill">
+            <div class = "description" id = "desc1-skill" onclick="open1_skill()">
                 <span>skill requirements &ensp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;v</span>
             </div>
-            <div class = "description" id = "desc1-time">
+            <div class = "description" id = "desc1-time" onclick="open1_time()">
                 <span>time commitment &ensp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;v</span>
             </div>
-            <div class = "description" id = "desc1-expect">
+            <div class = "description" id = "desc1-expect" onclick="open1_expect()">
                 <span>expected aquired skills &emsp;&emsp;&emsp;&emsp;v</span>
             </div>
+
+            <button class = "apply">
+                <span><b>Apply</b></span>
+            </button>
         </div>
 
         <div class="position" >
-            <div style="display:flex;align-items: center; gap: 200px;">
-                <span>position2</span>
-                <button stlye="margin-left:auto;" id ="star2" onclick="fullstar2()">
-                    <img src="photos/star.jpg" style="height:20;width:20;background: none;border:none;padding:0;">
+            <div style="display:flex;align-items: center; gap: 150px;">
+                <span><h2>position2</h2></span>
+                <button stlye="margin-left:auto;" id ="star2" class="star" onclick="fullstar2()">
+                    <img src="photos/star.png" style="height:20;width:20;background: none;border:none;padding:0;">
                 </button>
             </div>
 
             <br>
 
-            <div class = "description" id = "desc2-role">
+            <div class = "description" id = "desc2-role" onclick="open2_role()">
                 <span>role description &ensp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;v</span>
             </div>
-            <div class = "description" id = "desc2-skill">
+            <div class = "description" id = "desc2-skill" onclick="open2_skill()">
                 <span>skill requirements &ensp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;v</span>
             </div>
-            <div class = "description" id = "desc2-time">
+            <div class = "description" id = "desc2-time" onclick="open2_time()">
                 <span>time commitment &ensp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;v</span>
             </div>
-            <div class = "description" id = "desc2-expect">
+            <div class = "description" id = "desc2-expect" onclick="open2_expect()">
                 <span>expected aquired skills &emsp;&emsp;&emsp;&emsp;v</span>
             </div>
+
+            <button class = "apply">
+                <span><b>Apply</b></span>
+            </button>
 
         </div>
 
         <div class="position">
-            <div style="display:flex;align-items: center; gap: 200px;">
-                <span>position3</span>
-                <button stlye="margin-left:auto;" id ="star3" onclick="fullstar3()">
-                    <img src="photos/star.jpg" style="height:20;width:20;background: none;border:none;padding:0;">
+            <div style="display:flex;align-items: center; gap: 150px;">
+                <span><h2>position3</h2></span>
+                <button stlye="margin-left:auto;" id ="star3" class="star" onclick="fullstar3()">
+                    <img src="photos/star.png" style="height:20;width:20;background: none;border:none;padding:0;">
                 </button>
             </div>
 
             <br>
 
-            <div class = "description" id = "desc3-role">
+            <div class = "description" id = "desc3-role" onclick="open3_role()">
                 <span>role description &ensp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;v</span>
             </div>
-            <div class = "description" id = "desc3-skill">
+            <div class = "description" id = "desc3-skill" onclick="open3_skill()">
                 <span>skill requirements &ensp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;v</span>
             </div>
-            <div class = "description" id = "desc3-time">
+            <div class = "description" id = "desc3-time" onclick="open3_time()">
                 <span>time commitment &ensp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;v</span>
             </div>
-            <div class = "description" id = "desc3-expect">
+            <div class = "description" id = "desc3-expect" onclick="open3_expect()">
                 <span>expected aquired skills &emsp;&emsp;&emsp;&emsp;v</span>
             </div>
+
+            <button class = "apply">
+                <span><b>Apply</b></span>
+            </button>
 
         </div>
 
@@ -139,76 +168,89 @@
     <div class="positions">
 
         <div class="position" id = "favpos1" style="display:flex;flex-direction: column;">
-            <div style="display:flex;align-items: center; gap: 200px;">
-                <span>position1</span>
-                <button style="margin-left:auto;" id ="star1" onclick="fullstar1()">
+            <div style="display:flex;align-items: center; gap: 150px;">
+                <span><h2>position1</h2></span>
+                <button style="margin-left:auto;" id ="star1" class="star" onclick="fullstar1()">
                     <img src="photos/starfull.png" style="height:20;width:20;background: none;border:none;padding:0;">
                 </button>
             </div>
 
             <br>
 
-            <div class = "description" id = "desc1-role">
+            <div class = "description" id = "desc1-role-f" onclick="open1_role_F()">
                 <span>role description &ensp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;v</span>
             </div>
-            <div class = "description" id = "desc1-skill">
+            <div class = "description" id = "desc1-skill-f" onclick="open1_skill_F()">
                 <span>skill requirements &ensp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;v</span>
             </div>
-            <div class = "description" id = "desc1-time">
+            <div class = "description" id = "desc1-time-f" onclick="open1_time_F()">
                 <span>time commitment &ensp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;v</span>
             </div>
-            <div class = "description" id = "desc1-expect">
+            <div class = "description" id = "desc1-expect-f" onclick="open1_expect_F()">
                 <span>expected aquired skills &emsp;&emsp;&emsp;&emsp;v</span>
             </div>
+
+            <button class = "apply">
+                <span><b>Apply</b></span>
+            </button>
+
         </div>
 
         <div class="position" id = "favpos2" style="display:flex;flex-direction: column;">
-            <div style="display:flex;align-items: center; gap: 200px;">
-                <span>position2</span>
-                <button stlye="margin-left:auto;" id ="star2" onclick="fullstar2()">
+            <div style="display:flex;align-items: center; gap: 150px;">
+                <span><h2>position2</h2></span>
+                <button stlye="margin-left:auto;" id ="star2" class="star" onclick="fullstar2()">
                     <img src="photos/starfull.png" style="height:20;width:20;background: none;border:none;padding:0;">
                 </button>
             </div>
 
             <br>
 
-            <div class = "description" id = "desc2-role">
+            <div class = "description" id = "desc2-role-f" onclick="open2_role_F()">
                 <span>role description &ensp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;v</span>
             </div>
-            <div class = "description" id = "desc2-skill">
+            <div class = "description" id = "desc2-skill-f" onclick="open2_skill_F()">
                 <span>skill requirements &ensp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;v</span>
             </div>
-            <div class = "description" id = "desc2-time">
+            <div class = "description" id = "desc2-time-f" onclick="open2_time_F()">
                 <span>time commitment &ensp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;v</span>
             </div>
-            <div class = "description" id = "desc2-expect">
+            <div class = "description" id = "desc2-expect-f" onclick="open2_expect_F()">
                 <span>expected aquired skills &emsp;&emsp;&emsp;&emsp;v</span>
             </div>
+
+            <button class = "apply">
+                <span><b>Apply</b></span>
+            </button>
 
         </div>
 
         <div class="position" id = "favpos3" style="display:flex;flex-direction: column;">
-            <div style="display:flex;align-items: center; gap: 200px;">
-                <span>position3</span>
-                <button style="margin-left:auto;" id ="star3" onclick="fullstar3()">
+            <div style="display:flex;align-items: center; gap: 150px;">
+                <span><h2>position3</h2></span>
+                <button style="margin-left:auto;" id ="star3" class="star" onclick="fullstar3()">
                     <img src="photos/starfull.png" style="height:20;width:20;background: none;border:none;padding:0;">
                 </button>
             </div>
 
             <br>
 
-            <div class = "description" id = "desc3-role-f">
+            <div class = "description" id = "desc3-role-f" onclick="open3_role_F()">
                 <span>role description &ensp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;v</span>
             </div>
-            <div class = "description" id = "desc3-skill-f">
+            <div class = "description" id = "desc3-skill-f" onclick="open3_skill_F()">
                 <span>skill requirements &ensp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;v</span>
             </div>
-            <div class = "description" id = "desc3-time-f">
+            <div class = "description" id = "desc3-time-f" onclick="open3_time_F()">
                 <span>time commitment &ensp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;v</span>
             </div>
-            <div class = "description" id = "desc3-expect-f">
+            <div class = "description" id = "desc3-expect-f" onclick="open3_expect_F()">
                 <span>expected aquired skills &emsp;&emsp;&emsp;&emsp;v</span>
             </div>
+
+            <button class = "apply">
+                <span><b>Apply</b></span>
+            </button>
 
         </div>
 
