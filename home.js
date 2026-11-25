@@ -306,3 +306,4 @@ function open3_expect_F(){
         expect3_F.innerHTML = "<span>expected aquired skills &emsp;&emsp;&emsp;&emsp;v</span>";
     }
 }
+
