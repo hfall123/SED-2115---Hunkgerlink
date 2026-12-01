@@ -1,0 +1,111 @@
+<html lang="en">
+
+<style>
+    body {
+        background: #bcb2a9;
+        font-family: Arial, sans-serif;
+        color: #332c22;
+        padding: 30px 15px;
+    }
+
+#positionlist {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin: 25px 0;
+}
+
+    .position {
+        width: 300px;
+        padding: 10px;
+        background: #f0f4e9;
+        border: 2px solid  #969f89;
+        border-radius: 12px;
+        color: #020202;
+        font-size: 1.1rem;
+        
+    }
+
+
+    .description{
+        width: 275px;
+        padding: 10px;
+        background: #969f89;
+        border-radius: 12px;
+        color: #020202;
+        font-size: 1.1rem;
+        margin-top: 5;    
+    }
+
+    .edit{
+        width: 300px;
+        height:50px;
+        background: #ffffff;
+        border-radius: 12px;
+        color: #020202;
+        font-size: 1.1rem;
+        margin-top: 5px;
+        border: 2px solid  #969f89;
+    }
+    .delete{
+        width: 300px;
+        height:50px;
+        background: #ffffff;
+        border-radius: 12px;
+        color: #020202;
+        font-size: 1.1rem;
+        margin-top: 5px;
+        border: 2px solid  #969f89;
+    }
+
+    .star{
+        height:40;
+        width:50;
+        border: none;
+        background: #f0f4e9;
+    }
+
+</style>
+
+<body style="background-color: rgb(234, 240, 232);">
+    <div style="display: flex;background-color: rgb(255, 255, 255);align-items: center;height:60;width:1267;margin: -25;margin-top: -40;">
+        <span>
+            <h2 style="display:inline;">&ensp;&ensp;hungerlink</h2>
+        </span>
+        <img src="photos/hungerlink_logo.jpe" style="height:25;width:25;">
+        <p style="color:rgb(103, 103, 103);margin-left: auto;">STUDENT VOLUNTEERING&ensp;&ensp;</p>
+    </div>
+    <br><br>
+    <p style="color:rgb(103, 103, 103)">small actions. stronger communities</p>
+    <h1>Find your place. Make a difference.</h1>
+    <p style="color:rgb(145, 145, 145)">Temproarily save any role for later using the <b>star</b> icon</p>
+    <br>
+    <p><b>Positions currrently available</b></p>
+
+    <div class="positions" onclick="location.href='addPosition.html'">
+        <button class="position">
+            <img src="photos/plus.png" width="100" height="100">
+        </button>
+
+        <div id="positionlist">
+        Loading...
+        </div>
+
+    </div>
+ <p>youre in home 2 now</p>
+    <button onclick="location.href='home2.html'">
+        <span><b>home2</b></span>
+    </button>
+    <button onclick="location.href='home.html'">
+        <span><b>home</b></span>
+    </button>
+
+    <h1>Available Positions</h1>
+
+    <div id="positionlist" class = positions></div>
+
+    <script src="home2.js"></script>
+
+</body>
+
+</html>
