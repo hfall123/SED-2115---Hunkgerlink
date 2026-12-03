@@ -6,7 +6,6 @@ const client = new MongoClient('mongodb://127.0.0.1:27017');
 const db = client.db('blog');
 const posts = db.collection('posts');
 
-
 const app = express();
 const PORT = 3000;
 
@@ -19,68 +18,69 @@ app.use(express.static("."));
 
 //post
 app.post('/posts', async(req, res) => {
-    const { name, skill, description, experiance } = req.body;
+  const { name, skill,time, description, experiance } = req.body;
 
-    const results = await posts.find().toArray();
+  const results = await posts.find().toArray();
 
-    const newPost = {
-        id: results.length ? results[results.length - 1].id + 1 : 1,
-        name: name,
-        skill: skill,
-        description: description,
-        experiance:experiance,
-    };
- 
-    await posts.insertOne(newPost);
+  const newPost = {
+    id: results.length ? results[results.length - 1].id + 1 : 1,
+    name: name,
+    skill: skill,
+    time:time,
+    description: description,
+    experiance:experiance,
+  };
+
+  await posts.insertOne(newPost);
 
   res.status(201).json(newPost);
 });
 
 //get all
 app.get('/posts', async(req, res) => {
-    const results = await posts.find().toArray();
+  const results = await posts.find().toArray();
 
-    res.json(results);
+  res.json(results);
 });
 
 //put
 app.put('/posts/:id', async(req, res) => {
   const id = parseInt(req.params.id);
-    const { title, content } = req.body;
-  
-    const result = await posts.replaceOne(
-    { id: id },
-    { id, title, content }
-    );
+  const { title, content } = req.body;
+
+  const result = await posts.replaceOne(
+  { id: id },
+  { id, title, content }
+  );
   if (result.matchedCount === 0) {
     return res.status(404).json({ message: 'Post not found' });
   }
 
-    const updatedPost = await posts.findOne({ id: id });
-    res.json(updatedPost);
+  const updatedPost = await posts.findOne({ id: id });
+  res.json(updatedPost);
 });
 
 //delete
 app.delete('/posts/:id', async (req, res) => {
   const id = parseInt(req.params.id);
 
-          const result = await posts.deleteOne({ id: id });
+  const result = await posts.deleteOne({ id: id });
 
-    if (result.deletedCount === 0) {
-        return res.status(404).json({ message: 'Post not found' });
+  if (result.deletedCount === 0) {
+    return res.status(404).json({ message: 'Post not found' });
   }
 
   res.status(200).json({ message: `Post ${id} deleted successfully` });
 });
 
 async function startServer() {
-    await client.connect();
+  await client.connect();
 
-    console.log('Connected to MongoDB');
+  console.log('Connected to MongoDB');
 
-    app.listen(PORT, () => {
-        console.log(`Server running at http://localhost:${PORT}`);
-    });
+  app.listen(PORT, () => {
+    console.log(`Server running at http://localhost:${PORT}`);
+  });
 }
 
 startServer();
