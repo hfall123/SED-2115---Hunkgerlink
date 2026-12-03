@@ -3,6 +3,7 @@
 async function createPost() {
   let rolename = document.getElementById("name").value;
   let skill = document.getElementById("skill").value;
+  let time = document.getElementById("time").value;
   let desc = document.getElementById("desc").value;
   let exp = document.getElementById("exp").value;
 
@@ -14,6 +15,7 @@ async function createPost() {
     body: JSON.stringify({
       name: rolename,
       skill: skill,
+      time:time,
       description: desc,
       experiance:exp,
     }),
