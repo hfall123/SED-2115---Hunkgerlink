@@ -1,3 +1,4 @@
+//Position cards
 favpos1.style.display = "none";
 counter1 = 0
 function fullstar1(){
@@ -43,267 +44,143 @@ function fullstar3(){
     }
 }
 
-counterR1 = 0
-function open1_role(){
-    role1 = document.getElementById("desc1-role");
-    counterR1 +=1
-    if (counterR1%2!=0){
-        role1.innerHTML = "<span>role description &ensp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;v</span> <ul><li>thing 1</li><li>thing 2</li></ul>";
+favpos4.style.display = "none";
+let counter4 = 0;
+function fullstar4() {
+    const star4 = document.getElementById("star4");
+    const favpos4 = document.getElementById("favpos4");
+    counter4 += 1;
+    if (counter4 % 2 !== 0) {
+        favpos4.style.display = "flex";
+        star4.innerHTML = "<img src='photos/starfull.png' style='height:20px;width:20px;background: none;border:none;padding:0;'>";
     } else {
-        role1.innerHTML = "<span>role description &ensp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;v</span>";
+        favpos4.style.display = "none";
+        star4.innerHTML = "<img src='photos/star.png' style='height:20px;width:20px;background: none;border:none;padding:0;'>";
     }
 }
 
-counterS1 = 0
-function open1_skill(){
-    skill1 = document.getElementById("desc1-skill");
-    counterS1 +=1
-    if (counterS1%2!=0){
-        skill1.innerHTML = "<span>skill requirements &ensp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;v</span> <ul><li>thing 1</li><li>thing 2</li></ul>";
+favpos5.style.display = "none";
+let counter5 = 0;
+function fullstar5() {
+    const star5 = document.getElementById("star5");
+    const favpos5 = document.getElementById("favpos5");
+    counter5 += 1;
+    if (counter5 % 2 !== 0) {
+        favpos5.style.display = "flex";
+        star5.innerHTML = "<img src='photos/starfull.png' style='height:20px;width:20px;background: none;border:none;padding:0;'>";
     } else {
-        skill1.innerHTML = "<span>skill requirements &ensp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;v</span>";
+        favpos5.style.display = "none";
+        star5.innerHTML = "<img src='photos/star.png' style='height:20px;width:20px;background: none;border:none;padding:0;'>";
     }
 }
 
-counterT1 = 0
-function open1_time(){
-    time1 = document.getElementById("desc1-time");
-    counterT1 +=1
-    if (counterT1%2!=0){
-        time1.innerHTML = "<span>time commitment &ensp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;v</span> <ul><li>thing 1</li><li>thing 2</li></ul>";
+favpos6.style.display = "none";
+let counter6 = 0;
+function fullstar6() {
+    const star6 = document.getElementById("star6");
+    const favpos6 = document.getElementById("favpos6");
+    counter6 += 1;
+    if (counter6 % 2 !== 0) {
+        favpos6.style.display = "flex";
+        star6.innerHTML = "<img src='photos/starfull.png' style='height:20px;width:20px;background: none;border:none;padding:0;'>";
     } else {
-        time1.innerHTML = "<span>time commitment &ensp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;v</span>";
+        favpos6.style.display = "none";
+        star6.innerHTML = "<img src='photos/star.png' style='height:20px;width:20px;background: none;border:none;padding:0;'>";
     }
 }
 
-counterE1 = 0
-function open1_expect(){
-    expect1 = document.getElementById("desc1-expect");
-    counterE1 +=1
-    if (counterE1%2!=0){
-        expect1.innerHTML = "<span>expected aquired skills &emsp;&emsp;&emsp;&emsp;v</span> <ul><li>thing 1</li><li>thing 2</li></ul>";
+// DROPDWN SELECTS on POSITION CARDS
+function toggleDropdown(descId, listId) {
+    const header = document.getElementById(descId);
+    const list = document.getElementById(listId);
+
+    if (list.style.display === "none") {
+        list.style.display = "block";
+        header.classList.add("open");
     } else {
-        expect1.innerHTML = "<span>expected aquired skills &emsp;&emsp;&emsp;&emsp;v</span>";
+        list.style.display = "none";
+        header.classList.remove("open");
     }
 }
 
-counterR2 = 0
-function open2_role(){
-    role2 = document.getElementById("desc2-role");
-    counterR2 +=1
-    if (counterR2%2!=0){
-        role2.innerHTML = "<span>role description &ensp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;v</span> <ul><li>thing 1</li><li>thing 2</li></ul>";
-    } else {
-        role2.innerHTML = "<span>role description &ensp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;v</span>";
-    }
-}
+// POSITIONS CARDS //
+// Position 1
+function open1_role() { toggleDropdown("desc1-role", "list1-role"); }
+function open1_skill() { toggleDropdown("desc1-skill", "list1-skill"); }
+function open1_time()   { toggleDropdown("desc1-time", "list1-time"); }
+function open1_expect() { toggleDropdown("desc1-expect", "list1-expect"); }
 
-counterS2 = 0
-function open2_skill(){
-    skill2 = document.getElementById("desc2-skill");
-    counterS2 +=1
-    if (counterS2%2!=0){
-        skill2.innerHTML = "<span>skill requirements &ensp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;v</span> <ul><li>thing 1</li><li>thing 2</li></ul>";
-    } else {
-        skill2.innerHTML = "<span>skill requirements &ensp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;v</span>";
-    }
-}
+// Position 2
+function open2_role()   { toggleDropdown("desc2-role", "list2-role"); }
+function open2_skill()  { toggleDropdown("desc2-skill", "list2-skill"); }
+function open2_time()   { toggleDropdown("desc2-time", "list2-time"); }
+function open2_expect() { toggleDropdown("desc2-expect", "list2-expect"); }
 
-counterT2 = 0
-function open2_time(){
-    time2 = document.getElementById("desc2-time");
-    counterT2 +=1
-    if (counterT2%2!=0){
-        time2.innerHTML = "<span>time commitment &ensp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;v</span> <ul><li>thing 1</li><li>thing 2</li></ul>";
-    } else {
-        time2.innerHTML = "<span>time commitment &ensp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;v</span>";
-    }
-}
+// Position 3
+function open3_role()   { toggleDropdown("desc3-role", "list3-role"); }
+function open3_skill()  { toggleDropdown("desc3-skill", "list3-skill"); }
+function open3_time()   { toggleDropdown("desc3-time", "list3-time"); }
+function open3_expect() { toggleDropdown("desc3-expect", "list3-expect"); }
 
-counterE2 = 0
-function open2_expect(){
-    expect2 = document.getElementById("desc2-expect");
-    counterE2 +=1
-    if (counterE2%2!=0){
-        expect2.innerHTML = "<span>expected aquired skills &emsp;&emsp;&emsp;&emsp;v</span> <ul><li>thing 1</li><li>thing 2</li></ul>";
-    } else {
-        expect2.innerHTML = "<span>expected aquired skills &emsp;&emsp;&emsp;&emsp;v</span>";
-    }
-}
+// Position 4
+function open4_role()   { toggleDropdown("desc4-role", "list4-role"); }
+function open4_skill()  { toggleDropdown("desc4-skill", "list4-skill"); }
+function open4_time()   { toggleDropdown("desc4-time", "list4-time"); }
+function open4_expect() { toggleDropdown("desc4-expect", "list4-expect"); }
 
-counterR3 = 0
-function open3_role(){
-    role3 = document.getElementById("desc3-role");
-    counterR3 +=1
-    if (counterR3%2!=0){
-        role3.innerHTML = "<span>role description &ensp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;v</span> <ul><li>thing 1</li><li>thing 2</li></ul>";
-    } else {
-        role3.innerHTML = "<span>role description &ensp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;v</span>";
-    }
-}
+// Position 5
+function open5_role()   { toggleDropdown("desc5-role", "list5-role"); }
+function open5_skill()  { toggleDropdown("desc5-skill", "list5-skill"); }
+function open5_time()   { toggleDropdown("desc5-time", "list5-time"); }
+function open5_expect() { toggleDropdown("desc5-expect", "list5-expect"); }
 
-counterS3 = 0
-function open3_skill(){
-    skill3 = document.getElementById("desc3-skill");
-    counterS3 +=1
-    if (counterS3%2!=0){
-        skill3.innerHTML = "<span>skill requirements &ensp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;v</span> <ul><li>thing 1</li><li>thing 2</li></ul>";
-    } else {
-        skill3.innerHTML = "<span>skill requirements &ensp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;v</span>";
-    }
-}
+// Position 6
+function open6_role()   { toggleDropdown("desc6-role", "list6-role"); }
+function open6_skill()  { toggleDropdown("desc6-skill", "list6-skill"); }
+function open6_time()   { toggleDropdown("desc6-time", "list6-time"); }
+function open6_expect() { toggleDropdown("desc6-expect", "list6-expect"); }
 
-counterT3 = 0
-function open3_time(){
-    time3 = document.getElementById("desc3-time");
-    counterT3 +=1
-    if (counterT3%2!=0){
-        time3.innerHTML = "<span>time commitment &ensp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;v</span> <ul><li>thing 1</li><li>thing 2</li></ul>";
-    } else {
-        time3.innerHTML = "<span>time commitment &ensp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;v</span>";
-    }
-}
 
-counterE3 = 0
-function open3_expect(){
-    expect3 = document.getElementById("desc3-expect");
-    counterE3 +=1
-    if (counterE3%2!=0){
-        expect3.innerHTML = "<span>expected aquired skills &emsp;&emsp;&emsp;&emsp;v</span> <ul><li>thing 1</li><li>thing 2</li></ul>";
-    } else {
-        expect3.innerHTML = "<span>expected aquired skills &emsp;&emsp;&emsp;&emsp;v</span>";
-    }
-}
 
-counterR1_F = 0
-function open1_role_F(){
-    role1_F = document.getElementById("desc1-role-f");
-    counterR1_F +=1
-    if (counterR1_F%2!=0){
-        role1_F.innerHTML = "<span>role description &ensp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;v</span> <ul><li>thing 1</li><li>thing 2</li></ul>";
-    } else {
-        role1_F.innerHTML = "<span>role description &ensp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;v</span>";
-    }
-}
+// FAVOURITE POSITION CARDS //
+// Favorite Position 1
+function open1_role_F()   { toggleDropdown("desc1-role-f", "list1-role-f"); }
+function open1_skill_F()  { toggleDropdown("desc1-skill-f", "list1-skill-f"); }
+function open1_time_F()   { toggleDropdown("desc1-time-f", "list1-time-f"); }
+function open1_expect_F() { toggleDropdown("desc1-expect-f", "list1-expect-f"); }
 
-counterS1_F = 0
-function open1_skill_F(){
-    skill1_F = document.getElementById("desc1-skill-f");
-    counterS1_F +=1
-    if (counterS1_F%2!=0){
-        skill1_F.innerHTML = "<span>skill requirements &ensp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;v</span> <ul><li>thing 1</li><li>thing 2</li></ul>";
-    } else {
-        skill1_F.innerHTML = "<span>skill requirements &ensp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;v</span>";
-    }
-}
+// Favourite Position 2 (-f)
+function open2_role_F()   { toggleDropdown("desc2-role-f", "list2-role-f"); }
+function open2_skill_F()  { toggleDropdown("desc2-skill-f", "list2-skill-f"); }
+function open2_time_F()   { toggleDropdown("desc2-time-f", "list2-time-f"); }
+function open2_expect_F() { toggleDropdown("desc2-expect-f", "list2-expect-f"); }
 
-counterT1_F = 0
-function open1_time_F(){
-    time1_F = document.getElementById("desc1-time-f");
-    counterT1_F +=1
-    if (counterT1_F%2!=0){
-        time1_F.innerHTML = "<span>time commitment &ensp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;v</span> <ul><li>thing 1</li><li>thing 2</li></ul>";
-    } else {
-        time1_F.innerHTML = "<span>time commitment &ensp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;v</span>";
-    }
-}
+// Favourite Position 3 (-f)
+function open3_role_F()   { toggleDropdown("desc3-role-f", "list3-role-f"); }
+function open3_skill_F()  { toggleDropdown("desc3-skill-f", "list3-skill-f"); }
+function open3_time_F()   { toggleDropdown("desc3-time-f", "list3-time-f"); }
+function open3_expect_F() { toggleDropdown("desc3-expect-f", "list3-expect-f"); }
 
-counterE1_F = 0
-function open1_expect_F(){
-    expect1_F = document.getElementById("desc1-expect-f");
-    counterE1_F +=1
-    if (counterE1_F%2!=0){
-        expect1_F.innerHTML = "<span>expected aquired skills &emsp;&emsp;&emsp;&emsp;v</span> <ul><li>thing 1</li><li>thing 2</li></ul>";
-    } else {
-        expect1_F.innerHTML = "<span>expected aquired skills &emsp;&emsp;&emsp;&emsp;v</span>";
-    }
-}
+// Favourite Position 4 (-f)
+function open4_role_F()   { toggleDropdown("desc4-role-f", "list4-role-f"); }
+function open4_skill_F()  { toggleDropdown("desc4-skill-f", "list4-skill-f"); }
+function open4_time_F()   { toggleDropdown("desc4-time-f", "list4-time-f"); }
+function open4_expect_F() { toggleDropdown("desc4-expect-f", "list4-expect-f"); }
 
-counterR2_F = 0
-function open2_role_F(){
-    role2_F = document.getElementById("desc2-role-f");
-    counterR2_F +=1
-    if (counterR2_F%2!=0){
-        role2_F.innerHTML = "<span>role description &ensp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;v</span> <ul><li>thing 1</li><li>thing 2</li></ul>";
-    } else {
-        role2_F.innerHTML = "<span>role description &ensp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;v</span>";
-    }
-}
+// Favourite Position 4 (-f)
+function open5_role_F()   { toggleDropdown("desc5-role-f", "list5-role-f"); }
+function open5_skill_F()  { toggleDropdown("desc5-skill-f", "list5-skill-f"); }
+function open5_time_F()   { toggleDropdown("desc5-time-f", "list5-time-f"); }
+function open5_expect_F() { toggleDropdown("desc5-expect-f", "list5-expect-f"); }
 
-counterS2_F = 0
-function open2_skill_F(){
-    skill2_F = document.getElementById("desc2-skill-f");
-    counterS2_F +=1
-    if (counterS2_F%2!=0){
-        skill2_F.innerHTML = "<span>skill requirements &ensp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;v</span> <ul><li>thing 1</li><li>thing 2</li></ul>";
-    } else {
-        skill2_F.innerHTML = "<span>skill requirements &ensp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;v</span>";
-    }
-}
+// Favourite Position 5 (-f)
+function open5_role_F()   { toggleDropdown("desc5-role-f", "list5-role-f"); }
+function open5_skill_F()  { toggleDropdown("desc5-skill-f", "list5-skill-f"); }
+function open5_time_F()   { toggleDropdown("desc5-time-f", "list5-time-f"); }
+function open5_expect_F() { toggleDropdown("desc5-expect-f", "list5-expect-f"); }
 
-counterT2_F = 0
-function open2_time_F(){
-    time2_F = document.getElementById("desc2-time-f");
-    counterT2_F +=1
-    if (counterT2_F%2!=0){
-        time2_F.innerHTML = "<span>time commitment &ensp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;v</span> <ul><li>thing 1</li><li>thing 2</li></ul>";
-    } else {
-        time2_F.innerHTML = "<span>time commitment &ensp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;v</span>";
-    }
-}
-
-counterE2_F = 0
-function open2_expect_F(){
-    expect2_F = document.getElementById("desc2-expect-f");
-    counterE2_F +=1
-    if (counterE2_F%2!=0){
-        expect2_F.innerHTML = "<span>expected aquired skills &emsp;&emsp;&emsp;&emsp;v</span> <ul><li>thing 1</li><li>thing 2</li></ul>";
-    } else {
-        expect2_F.innerHTML = "<span>expected aquired skills &emsp;&emsp;&emsp;&emsp;v</span>";
-    }
-}
-
-counterR3_F = 0
-function open3_role_F(){
-    role3_F = document.getElementById("desc3-role-f");
-    counterR3_F +=1
-    if (counterR3_F%2!=0){
-        role3_F.innerHTML = "<span>role description &ensp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;v</span> <ul><li>thing 1</li><li>thing 2</li></ul>";
-    } else {
-        role3_F.innerHTML = "<span>role description &ensp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;v</span>";
-    }
-}
-
-counterS3_F = 0
-function open3_skill_F(){
-    skill3_F = document.getElementById("desc3-skill-f");
-    counterS3_F +=1
-    if (counterS3_F%2!=0){
-        skill3_F.innerHTML = "<span>skill requirements &ensp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;v</span> <ul><li>thing 1</li><li>thing 2</li></ul>";
-    } else {
-        skill3_F.innerHTML = "<span>skill requirements &ensp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;v</span>";
-    }
-}
-
-counterT3_F = 0
-function open3_time_F(){
-    time3_F = document.getElementById("desc3-time-f");
-    counterT3_F +=1
-    if (counterT3_F%2!=0){
-        time3_F.innerHTML = "<span>time commitment &ensp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;v</span> <ul><li>thing 1</li><li>thing 2</li></ul>";
-    } else {
-        time3_F.innerHTML = "<span>time commitment &ensp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;v</span>";
-    }
-}
-
-counterE3_F = 0
-function open3_expect_F(){
-    expect3_F = document.getElementById("desc3-expect-f");
-    counterE3_F +=1
-    if (counterE3_F%2!=0){
-        expect3_F.innerHTML = "<span>expected aquired skills &emsp;&emsp;&emsp;&emsp;v</span> <ul><li>thing 1</li><li>thing 2</li></ul>";
-    } else {
-        expect3_F.innerHTML = "<span>expected aquired skills &emsp;&emsp;&emsp;&emsp;v</span>";
-    }
-}
-
+// Favourite Position 6 (-f)
+function open6_role_F()   { toggleDropdown("desc6-role-f", "list6-role-f"); }
+function open6_skill_F()  { toggleDropdown("desc6-skill-f", "list6-skill-f"); }
+function open6_time_F()   { toggleDropdown("desc6-time-f", "list6-time-f"); }
+function open6_expect_F() { toggleDropdown("desc6-expect-f", "list6-expect-f"); }
