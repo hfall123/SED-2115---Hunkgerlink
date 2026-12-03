@@ -1,0 +1,238 @@
+/* ==============================
+   WEBSITE FOOTER
+================================= */
+
+.site-footer {
+    background-color: #212529;
+    color: #f8f9fa;
+    padding: 40px 15px 0;
+    margin-top: 50px;
+    margin: 0 -15px -37px -15px;
+    width: 100%;
+}
+
+/* FOOTER CONTENT LAYOUT */
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 35px;
+}
+
+/* FOOTER HEADINGS */
+.footer-section h3 {
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+/* FOOTER PARAGRAPHS */
+.footer-section p {
+    color: #ced4da;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 10px;
+}
+
+/* FOOTER LINKS */
+.footer-section a {
+    display: block;
+    width: fit-content;
+    color: #ced4da;
+    text-decoration: none;
+    font-size: 14px;
+    margin-bottom: 10px;
+    transition: color 0.2s ease;
+}
+
+.footer-section a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+/* FOOTER BRAND */
+.footer-brand {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #ffffff;
+    margin-bottom: 12px;
+}
+
+/* FOOTER ICONS */
+.footer-section i {
+    margin-right: 8px;
+    color: #adb5bd;
+}
+
+/* COPYRIGHT BAR */
+.footer-bottom {
+    border-top: 1px solid #495057;
+    text-align: center;
+    padding: 18px 10px;
+    margin-top: 30px;
+}
+
+.footer-bottom p {
+    color: #adb5bd;
+    font-size: 13px;
+    margin: 0;
+}
+
+/* TABLET LAYOUT */
+@media (max-width: 768px) {
+    .footer-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 25px;
+    }
+}
+
+/* KEEP THE MAIN LAYOUT STRETCHED ABOVE THE FOOTER */
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+body > .d-flex {
+    flex: 1;
+    align-items: stretch;
+}
+
+/* MAKE THE SIDEBAR FILL THE LAYOUT HEIGHT */
+.sidebar {
+    align-self: stretch;
+    min-height: 100%;
+}
+
+/* REMOVE EXTRA SPACE BELOW THE MAIN CONTENT */
+main {
+    margin-bottom: 0;
+}
+
+/* KEEP THE FOOTER CLOSE TO THE CONTENT */
+.site-footer {
+    margin-top: 0;
+}
+
+
+html, body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+body {
+  margin: 0;
+}
+
+body {
+    background: #bcb2a9;
+    font-family: Arial, sans-serif;
+    color: #332c22;
+    padding: 37px 15px;
+    width: 100%;
+}
+
+.positions {
+    display: flex;
+    gap: 20px;
+    margin: 25px 0;
+}
+
+.position {
+    width: 300px;
+    padding: 10px;
+    background: #f0f4e9;
+    border: 2px solid  #969f89;
+    border-radius: 12px;
+    color: #020202;
+    font-size: 1.1rem;
+}
+
+.description{
+    width: 275px;
+    padding: 10px;
+    background: #969f89;
+    border-radius: 12px;
+    color: #020202;
+    font-size: 1.1rem;
+    margin-top: 5;    
+}
+
+.apply{
+    width: 300px;
+    height:50px;
+    background: #ffffff;
+    border-radius: 12px;
+    color: #020202;
+    font-size: 1.1rem;
+    margin-top: 5px;
+    border: 2px solid  #969f89;
+}
+
+.star{
+    height:40;
+    width:50;
+    border: none;
+    background: #f0f4e9;
+}
+
+/* Dropdown arrow on position place cards */
+.description {
+    display: flex;
+    justify-content: space-between; /* Pushes text left and arrow all the way right */
+    align-items: center;
+    padding: 12px 14px;
+    border-bottom: 1px solid #ffffff; /* Clean subtle divider between rows */
+    cursor: pointer; /* Shows hand icon on hover */
+    border-radius: 6px;
+    transition: background-color 0.2s ease;
+    font-size: 15px;
+    color: #333;
+}
+
+.description:hover {
+    background-color: #f4f6f4; /* Soft highlight when hovering */
+}
+
+.description .arrow {
+    font-size: 14px;
+    color: #676767;
+    transition: transform 0.2s ease;
+}
+
+.description.open .arrow {
+    transform: rotate(180deg);
+}
+
+/* Volunteer and Recruiter Home buttons */
+.nav-btn {
+    background-color: white;
+    color: #333;
+    border: 2px solid #637c52;
+    border-radius: 20px;
+    padding: 8px 18px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.1s ease;
+    width: fit-content;
+    max-width: 100%;
+    align-self: flex-start;
+    box-sizing: border-box;
+}
+
+.nav-btn:hover {
+    background-color: #e8ede4;
+}
+
+.nav-btn.active {
+    background-color: #5b6e4e;
+    color: white;
+}
+
+.nav-btn:active {
+    transform: scale(0.97);
+}
