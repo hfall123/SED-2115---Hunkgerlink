@@ -90,24 +90,41 @@
 </style>
 
 <body style="background-color: rgb(234, 240, 232);">
-    <div style="display: flex;background-color: rgb(255, 255, 255);align-items: center;height:60;width:1267;margin: -25;margin-top: -40;">
+    <!--TITLE BAR-->
+    <div style="display: flex;background-color: rgb(255, 255, 255);align-items: center;gap: 0px;padding: -25px 10px 10px;height:80px;width:100%;margin:5px -15px;margin-top:-41px;box-sizing: border-box;">
         <span>
-            <h2 style="display:inline;">&ensp;&ensp;hungerlink</h2>
+            <h2 style="display:inline;">&ensp;&ensp;HungerLink</h2>
         </span>
         <img src="photos/hungerlink_logo.jpe" style="height:25;width:25;">
-        <p style="color:rgb(103, 103, 103);margin-left: auto;">STUDENT VOLUNTEERING&ensp;&ensp;</p>
+        <p style="color:rgb(103, 103, 103);margin-left: auto; margin: 0 20px 0 auto;">RECRUITER PAGE&ensp;&ensp;</p>
     </div>
-    <br><br>
-    <p style="color:rgb(103, 103, 103)">small actions. stronger communities</p>
+    
+    <!--Small actions... and Toggle between Volunteer and Recruiteer page-->
+    <div style="color:#ffffff;background-color:#36415A;display: flex;align-items: center; padding: 0 24px;height:60px;width:100%;margin:-15;box-sizing: border-box">
+        <il>small actions. stronger communities</il>
+
+        <div style="margin-left: auto; display: flex; gap: 10px;margin: 0 -5px 0 auto;">
+            <button class="nav-btn" onclick="location.href='home2.html'">
+                Recruiter Home
+            </button>
+            <button class="nav-btn active" onclick="location.href='home.html'">
+                Volunteer Home
+            </button>
+        </div>
+    </div>
+
+    <div style="padding: 14px;"></div>
+    <!---->
+
     <h1>Find your place. Make a difference.</h1>
-    <p style="color:rgb(145, 145, 145)">Temproarily save any role for later using the <b>star</b> icon</p>
     <br>
-    <p><b>Positions currrently available</b></p>
 
     <div class="positions">
+        <h4>Add a Volunteer Position:</h4>
         <button class="position" onclick="location.href='addPosition.html'">
             <img src="photos/plus.png" width="100" height="100">
-        </button>
+        </button><br><br>
+        <p><b>Positions currrently available</b></p>
 
         <div id="positionlist">
         Loading...
@@ -127,6 +144,41 @@
     <div id="positionlist" class = positions></div>
 
     <script src="home2.js"></script>
+
+    <!-- WEBSITE FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-container">
+
+            <!-- ABOUT THE WEBSITE -->
+            <section class="footer-section">
+                <div class="footer-brand">HungerLink</div>
+                <p>
+                    Want to make an impact? Apply to volunteer in your communtiy today 
+                </p>
+            </section>
+
+            <!-- QUICK LINKS -->
+            <section class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="home.html">Volunteer Home</a>
+                <a href="home2.html">Recruiter Home</a>
+            </section>
+
+            <!-- CONTACT INFORMATION -->
+            <section class="footer-section">
+                <h3>Need Help? Contact your're positions coordinator</h3>
+            </section>
+
+        </div>
+
+        <!-- COPYRIGHT -->
+        <div class="footer-bottom">
+            <p>
+                &copy; 2026
+                All rights reserved.
+            </p>
+        </div>
+    </footer>
 
 </body>
 
