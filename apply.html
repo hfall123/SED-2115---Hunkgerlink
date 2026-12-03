@@ -1,6 +1,6 @@
 <html lang="en">
 
-<style>
+<!-- <style>
     body {
         background: #bcb2a9;
         font-family: Arial, sans-serif;
@@ -52,23 +52,68 @@
         background: #f0f4e9;
     }
 
-</style>
+</style> -->
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="css/style.css">
+</head>
 
 <body style="background-color: rgb(234, 240, 232);">
-    <div style="display: flex;background-color: rgb(255, 255, 255);align-items: center;height:60;width:1267;margin: -25;margin-top: -40;">
+    <!-- <div style="display: flex;background-color: rgb(255, 255, 255);align-items: center;height:60px;width:100%px;margin: -25px;margin-top: -41px;">
         <span>
             <h2 style="display:inline;">&ensp;&ensp;hungerlink</h2>
         </span>
         <img src="photos/hungerlink_logo.jpe" style="height:25;width:25;">
         <p style="color:rgb(103, 103, 103);margin-left: auto;">STUDENT VOLUNTEERING&ensp;&ensp;</p>
     </div>
-    <br><br>
+    <br><br><br><br> -->
 
-    <button onclick="window.location.href='home.html'">← Back to Positions</button>
+    <!--Toggle between Volunteer and Recruiteer page-->
+    <!-- <div style="color:rgb(103, 103, 103);display: flex;align-items: center;height:60px;width:95%px;margin:2px;margin-top:-40px;">
+        <il>small actions. stronger communities</il>
+
+        <div style="margin-left: auto; display: flex; gap: 10px;">
+            <button class="nav-btn" onclick="location.href='home2.html'">
+                Recruiter Home
+            </button>
+            <button class="nav-btn active" onclick="location.href='home.html'">
+                Volunteer Home
+            </button>
+        </div>
+    </div> -->
+
+    <div style="display: flex;background-color: rgb(255, 255, 255);align-items: center;gap: 0px;padding: -25px 10px 10px;height:80px;width:100%;margin:5px -15px;margin-top:-41px;box-sizing: border-box;">
+        <span>
+            <h2 style="display:inline;">&ensp;&ensp;HungerLink</h2>
+        </span>
+        <img src="photos/hungerlink_logo.jpe" style="height:25;width:25;">
+        <p style="color:rgb(103, 103, 103);margin-left: auto; margin: 0 20px 0 auto;">STUDENT VOLUNTEERING&ensp;&ensp;</p>
+    </div>
+    <!-- <br><br><br><br> -->
+    
+    <!--Small actions... and Toggle between Volunteer and Recruiteer page-->
+    <div style="color:#ffffff;background-color:#36415A;display: flex;align-items: center; padding: 0 24px;height:60px;width:100%;margin:-15;box-sizing: border-box">
+        <il>small actions. stronger communities</il>
+
+        <div style="margin-left: auto; display: flex; gap: 10px;margin: 0 -5px 0 auto;">
+            <button class="nav-btn" onclick="location.href='home2.html'">
+                Recruiter Home
+            </button>
+            <button class="nav-btn active" onclick="location.href='home.html'">
+                Volunteer Home
+            </button>
+        </div>
+    </div>
+    
+    <div style="padding: 14px;"></div>
+    <!---->
+
+    <button class="nav-btn" onclick="window.location.href='home.html'">⬅ Back to Positions</button>
 
     <!--Application form box-->
     <div style="background-color:#f0f4e9;border-radius:12px;padding:30px;width:450px;
-        margin:20px 40px;box-shadow:0 2px 10px rgba(0,0,0,0.15);">
+        margin:20px 450px;box-shadow:0 2px 10px rgba(0,0,0,0.15);">
 
         <h1 id="apply-heading">Apply to position</h1>
 
@@ -135,6 +180,41 @@
             </p>
         
     </div>
+
+    <!-- WEBSITE FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-container">
+
+            <!-- ABOUT THE WEBSITE -->
+            <section class="footer-section">
+                <div class="footer-brand">HungerLink</div>
+                <p>
+                    Want to make an impact? Apply to volunteer in your communtiy today 
+                </p>
+            </section>
+
+            <!-- QUICK LINKS -->
+            <section class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="home.html">Volunteer Home</a>
+                <a href="home2.html">Recruiter Home</a>
+            </section>
+
+            <!-- CONTACT INFORMATION -->
+            <section class="footer-section">
+                <h3>Need Help? Contact your're positions coordinator</h3>
+            </section>
+
+        </div>
+
+        <!-- COPYRIGHT -->
+        <div class="footer-bottom">
+            <p>
+                &copy; 2026
+                All rights reserved.
+            </p>
+        </div>
+    </footer>
     
 </body>
 
