@@ -6,6 +6,7 @@ async function loadpositions() {
         //if it doesnt sucseed, it lets the user know that somethign went wrong
         if (!response.ok) {
             console.log("couldnt get positiotns");
+            return;
         }
         //gets the data from the api and assigns it a name
         const content = await response.json();
@@ -36,6 +37,59 @@ async function loadpositions() {
             del.innerHTML = "Delete position";
             edit.innerHTML = "Edit position";
 
+            let nameInput, skillInput, timeInput, descInput, expInput;
+           edit.onclick = async function() {
+
+                // If we're not editing yet, turn the information into input fields
+                if (edit.textContent === "Edit position") {
+
+                    nameInput = document.createElement("input");
+                    nameInput.value = pos.name;
+
+                    skillInput = document.createElement("textarea");
+                    skillInput.value = pos.skill;
+
+                    timeInput = document.createElement("textarea");
+                    timeInput.value = pos.time;
+
+                    descInput = document.createElement("textarea");
+                    descInput.value = pos.description;
+
+                    expInput = document.createElement("textarea");
+                    expInput.value = pos.experiance;
+
+                    // Replace the existing information with editable fields
+                    name.replaceWith(nameInput);
+                    wrapper1.querySelector(".description").querySelector("p").replaceWith(skillInput);
+                    wrapper2.querySelector(".description").querySelector("p").replaceWith(timeInput);
+                    wrapper3.querySelector(".description").querySelector("p").replaceWith(descInput);
+                    wrapper4.querySelector(".description").querySelector("p").replaceWith(expInput);
+
+                    edit.textContent = "Save changes";
+
+                } else {
+
+                    // PUT request to update the existing position
+                    console.log(pos.id);
+                    const response = await fetch("http://localhost:3000/posts/" + 1, {
+                        method: "PUT",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                            name: nameInput.value.trim(),
+                            skill: skillInput.value.trim(),
+                            time: timeInput.value.trim(),
+                            description: descInput.value.trim(),
+                            experiance: expInput.value.trim()
+                        })
+                    });
+
+                    if (response.ok) {
+                        loadpositions();
+                    } else {
+                        console.log("Could not update position");
+                    }
+                }
+            };
             del.onclick = async function(){
             //quick doubble check to make sure they didnt missclick
                 if (!confirm("Delete this profile?")) return;
@@ -56,22 +110,22 @@ async function loadpositions() {
             }
 
             wrapper1.innerHTML = `
-            <div class = "description" id = "desc3-expect-f" onclick="open3_expect_F()">
+            <div class = "description" id = "desc3-expect-f" >
                 <span>role description</span>
             </div>
             `;
             wrapper2.innerHTML = `
-            <div class = "description" id = "desc3-expect-f" onclick="open3_expect_F()">
+            <div class = "description" id = "desc3-expect-f" >
                 <span>skill requirements</span>
             </div>
             `;
             wrapper3.innerHTML = `
-            <div class = "description" id = "desc3-expect-f" onclick="open3_expect_F()">
+            <div class = "description" id = "desc3-expect-f">
                 <span>time commitment</span>
             </div>
             `;
             wrapper4.innerHTML = `
-            <div class = "description" id = "desc3-expect-f" onclick="open3_expect_F()">
+            <div class = "description" id = "desc3-expect-f">
                 <span>expected aquired skills</span>
             </div>
             `;
@@ -106,6 +160,5 @@ async function loadpositions() {
         console.log("couldnt connect to server");
     }
 }
-
 //calls the function
 loadpositions();
