@@ -46,11 +46,11 @@ app.get('/posts', async(req, res) => {
 //put
 app.put('/posts/:id', async(req, res) => {
   const id = parseInt(req.params.id);
-  const { title, content } = req.body;
+  const { name, skill,time, description, experiance } = req.body;
 
   const result = await posts.replaceOne(
   { id: id },
-  { id, title, content }
+  { id:id, name, skill,time, description, experiance }
   );
   if (result.matchedCount === 0) {
     return res.status(404).json({ message: 'Post not found' });
