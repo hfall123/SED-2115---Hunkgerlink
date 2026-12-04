@@ -140,14 +140,20 @@ async function loadpositions() {
                 [wrapper4, desc4, list4]
             ];
 
-            descriptions.forEach(function(item) {
-                item[0].querySelector(".description").id = item[1];
-                item[0].querySelector("ul").id = item[2];
+[wrapper1, wrapper2, wrapper3, wrapper4].forEach(function(wrapper) {
+    const header = wrapper.querySelector(".description");
+    const contentList = wrapper.querySelector("ul");
 
-                item[0].querySelector(".description").onclick = function() {
-                    toggleDropdown(item[1], item[2]);
-                };
-            });
+    header.onclick = function() {
+        if (contentList.style.display === "none") {
+            contentList.style.display = "block";
+            header.classList.add("open");
+        } else {
+            contentList.style.display = "none";
+            header.classList.remove("open");
+        }
+    };
+});
 
             
             const name = document.createElement("h2");
@@ -179,6 +185,15 @@ async function loadpositions() {
             list.appendChild(card);
             // Create a copy for the favourites section
             const cardF = card.cloneNode(true);
+
+            const applyF = cardF.querySelector(".apply");
+
+            applyF.className = "apply";
+            applyF.innerHTML = "<b>Apply</b>";
+
+            applyF.addEventListener("click", function() {
+                window.location.assign("./apply.html");
+            });
 
             const dropdowns = cardF.querySelectorAll(".description");
 
