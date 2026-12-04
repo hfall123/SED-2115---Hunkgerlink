@@ -1,6 +1,125 @@
 <html lang="en">
 
 <style>
+
+    /* ==============================
+    WEBSITE FOOTER
+    ================================= */
+    .site-footer {
+    background-color: #212529;
+    color: #f8f9fa;
+    padding: 40px 15px 0;
+    margin-top: 50px;
+    margin: 0 -15px -37px -15px;
+    width: 100%;
+    }
+
+    /* FOOTER CONTENT LAYOUT */
+    .footer-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 35px;
+    }
+
+    /* FOOTER HEADINGS */
+    .footer-section h3 {
+        color: #ffffff;
+        font-size: 20px;
+        font-weight: 600;
+        margin-bottom: 15px;
+    }
+
+    /* FOOTER PARAGRAPHS */
+    .footer-section p {
+        color: #ced4da;
+        font-size: 14px;
+        line-height: 1.7;
+        margin-bottom: 10px;
+    }
+
+    /* FOOTER LINKS */
+    .footer-section a {
+        display: block;
+        width: fit-content;
+        color: #ced4da;
+        text-decoration: none;
+        font-size: 14px;
+        margin-bottom: 10px;
+        transition: color 0.2s ease;
+    }
+
+    .footer-section a:hover {
+        color: #ffffff;
+        text-decoration: underline;
+    }
+
+    /* FOOTER BRAND */
+    .footer-brand {
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        color: #ffffff;
+        margin-bottom: 12px;
+    }
+
+    /* FOOTER ICONS */
+    .footer-section i {
+        margin-right: 8px;
+        color: #adb5bd;
+    }
+
+    /* COPYRIGHT BAR */
+    .footer-bottom {
+        border-top: 1px solid #495057;
+        text-align: center;
+        padding: 18px 10px;
+        margin-top: 30px;
+    }
+
+    .footer-bottom p {
+        color: #adb5bd;
+        font-size: 13px;
+        margin: 0;
+    }
+
+    /* TABLET LAYOUT */
+    @media (max-width: 768px) {
+        .footer-container {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 25px;
+        }
+    }
+
+    /* KEEP THE MAIN LAYOUT STRETCHED ABOVE THE FOOTER */
+    body {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+    }
+
+    body > .d-flex {
+        flex: 1;
+        align-items: stretch;
+    }
+
+    /* MAKE THE SIDEBAR FILL THE LAYOUT HEIGHT */
+    .sidebar {
+        align-self: stretch;
+        min-height: 100%;
+    }
+
+    /* REMOVE EXTRA SPACE BELOW THE MAIN CONTENT */
+    main {
+        margin-bottom: 0;
+    }
+
+    /* KEEP THE FOOTER CLOSE TO THE CONTENT */
+    .site-footer {
+        margin-top: 0;
+    }
+
     body {
         background: #bcb2a9;
         font-family: Arial, sans-serif;
@@ -87,27 +206,61 @@
         border: 2px solid  #9f9d89;
     }
 
+    /* Volunteer and Recruiter Home buttons */
+    .nav-btn {
+        background-color: white;
+        color: #333;
+        border: 2px solid #637c52;
+        border-radius: 20px;
+        padding: 8px 18px;
+        font-size: 14px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background-color 0.2s ease, color 0.2s ease, transform 0.1s ease;
+        width: fit-content;
+        max-width: 100%;
+        align-self: flex-start;
+        box-sizing: border-box;
+    }
+
+    .nav-btn:hover {
+        background-color: #e8ede4;
+    }
+
+    .nav-btn.active {
+        background-color: #5b6e4e;
+        color: white;
+    }
+
+    .nav-btn:active {
+        transform: scale(0.97);
+    }
+
 </style>
+
+<head>
+    <link rel="stylesheet" href="css/style.css">
+</head>
 
 <body style="background-color: rgb(234, 240, 232);">
     <!--TITLE BAR-->
-    <div style="display: flex;background-color: rgb(255, 255, 255);align-items: center;gap: 0px;padding: -25px 10px 10px;height:80px;width:100%;margin:5px -15px;margin-top:-41px;box-sizing: border-box;">
+    <div style="display: flex;background-color: rgb(255, 255, 255);align-items: center;gap: 0px;padding: 0px 24px;height:80px;margin:0px -22px;margin-top:-41px;box-sizing: border-box;">
         <span>
             <h2 style="display:inline;">&ensp;&ensp;HungerLink</h2>
         </span>
         <img src="photos/hungerlink_logo.jpe" style="height:25;width:25;">
         <p style="color:rgb(103, 103, 103);margin-left: auto; margin: 0 20px 0 auto;">RECRUITER PAGE&ensp;&ensp;</p>
     </div>
-    
+
     <!--Small actions... and Toggle between Volunteer and Recruiteer page-->
-    <div style="color:#ffffff;background-color:#36415A;display: flex;align-items: center; padding: 0 24px;height:60px;width:100%;margin:-15;box-sizing: border-box">
+    <div style="color:#ffffff;background-color:#36415A;display: flex;align-items: center; padding: 0 40px;height:60px;margin:0px -15px -10px;box-sizing: border-box">
         <il>small actions. stronger communities</il>
 
         <div style="margin-left: auto; display: flex; gap: 10px;margin: 0 -5px 0 auto;">
-            <button class="nav-btn" onclick="location.href='home2.html'">
+            <button class="nav-btn active" onclick="location.href='home2.html'">
                 Recruiter Home
             </button>
-            <button class="nav-btn active" onclick="location.href='home.html'">
+            <button class="nav-btn" onclick="location.href='home.html'">
                 Volunteer Home
             </button>
         </div>
@@ -119,7 +272,7 @@
     <h1>Find your place. Make a difference.</h1>
     <br>
 
-    <div class="positions">
+    <!-- <div class="positions"> -->
         <h4>Add a Volunteer Position:</h4>
         <button class="position" onclick="location.href='addPosition.html'">
             <img src="photos/plus.png" width="100" height="100">
@@ -130,20 +283,10 @@
         Loading...
         </div>
 
-    </div>
- <p>youre in home 2 now</p>
-    <button onclick="location.href='home2.html'">
-        <span><b>home2</b></span>
-    </button>
-    <button onclick="location.href='home.html'">
-        <span><b>home</b></span>
-    </button>
-
-    <h1>Available Positions</h1>
+    <!-- </div> -->
 
     <div id="positionlist" class = positions></div>
 
-    <script src="home2.js"></script>
 
     <!-- WEBSITE FOOTER -->
     <footer class="site-footer">
@@ -180,6 +323,7 @@
         </div>
     </footer>
 
+    <script src="home2.js"></script>
 </body>
 
 </html>
