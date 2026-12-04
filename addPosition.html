@@ -1,4 +1,122 @@
 <style>
+    /* ==============================
+    WEBSITE FOOTER
+    ================================= */
+    .site-footer {
+        background-color: #212529;
+        color: #f8f9fa;
+        padding: 40px 15px 0;
+        margin-top: 50px;
+        margin: 0 -15px -37px -15px;
+        width: 100%;
+    }
+
+    /* FOOTER CONTENT LAYOUT */
+    .footer-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 35px;
+    }
+
+    /* FOOTER HEADINGS */
+    .footer-section h3 {
+        color: #ffffff;
+        font-size: 20px;
+        font-weight: 600;
+        margin-bottom: 15px;
+    }
+
+    /* FOOTER PARAGRAPHS */
+    .footer-section p {
+        color: #ced4da;
+        font-size: 14px;
+        line-height: 1.7;
+        margin-bottom: 10px;
+    }
+
+    /* FOOTER LINKS */
+    .footer-section a {
+        display: block;
+        width: fit-content;
+        color: #ced4da;
+        text-decoration: none;
+        font-size: 14px;
+        margin-bottom: 10px;
+        transition: color 0.2s ease;
+    }
+
+    .footer-section a:hover {
+        color: #ffffff;
+        text-decoration: underline;
+    }
+
+    /* FOOTER BRAND */
+    .footer-brand {
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        color: #ffffff;
+        margin-bottom: 12px;
+    }
+
+    /* FOOTER ICONS */
+    .footer-section i {
+        margin-right: 8px;
+        color: #adb5bd;
+    }
+
+    /* COPYRIGHT BAR */
+    .footer-bottom {
+        border-top: 1px solid #495057;
+        text-align: center;
+        padding: 18px 10px;
+        margin-top: 30px;
+    }
+
+    .footer-bottom p {
+        color: #adb5bd;
+        font-size: 13px;
+        margin: 0;
+    }
+
+    /* TABLET LAYOUT */
+    @media (max-width: 768px) {
+        .footer-container {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 25px;
+        }
+    }
+
+    /* KEEP THE MAIN LAYOUT STRETCHED ABOVE THE FOOTER */
+    body {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+    }
+
+    body > .d-flex {
+        flex: 1;
+        align-items: stretch;
+    }
+
+    /* MAKE THE SIDEBAR FILL THE LAYOUT HEIGHT */
+    .sidebar {
+        align-self: stretch;
+        min-height: 100%;
+    }
+
+    /* REMOVE EXTRA SPACE BELOW THE MAIN CONTENT */
+    main {
+        margin-bottom: 0;
+    }
+
+    /* KEEP THE FOOTER CLOSE TO THE CONTENT */
+    .site-footer {
+        margin-top: 0;
+    }
+
     body {
         background: #bcb2a9;
         font-family: Arial, sans-serif;
@@ -52,6 +170,11 @@
 
 </style>
 
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
 <body style="background-color: rgb(234, 240, 232);">
     <!--TITLE BAR-->
     <div style="display: flex;background-color: rgb(255, 255, 255);align-items: center;gap: 0px;padding: -25px 10px 10px;height:80px;width:100%;margin:5px -15px;margin-top:-41px;box-sizing: border-box;">
@@ -59,7 +182,7 @@
             <h2 style="display:inline;">&ensp;&ensp;HungerLink</h2>
         </span>
         <img src="photos/hungerlink_logo.jpe" style="height:25;width:25;">
-        <p style="color:rgb(103, 103, 103);margin-left: auto; margin: 0 20px 0 auto;">STUDENT VOLUNTEERING&ensp;&ensp;</p>
+        <p style="color:rgb(103, 103, 103);margin-left: auto; margin: 0 20px 0 auto;">RECRUITER PAGE&ensp;&ensp;</p>
     </div>
     
     <!--Small actions... and Toggle between Volunteer and Recruiteer page-->
@@ -88,27 +211,46 @@
         <h1 id="apply-heading">Add position</h1>
 
         <form id="newposition">
-                <fieldset>
-                    <p>Role Name:</p><br>
-                    <input type="text" id="name"><br><br>
+            <fieldset><br>
+                Role Name:<br>
+                <input type="text" id="name"><br><br>
 
-                    Role description (please include your name, your contact info, and the date and location of the position):
-                    <textarea id="desc" rows="2" cols="50"></textarea><br><br>
+                Role description (please include your name, your contact info, and the date and location of the position):
+                <textarea id="desc" rows="2" cols="50"></textarea><br><br>
 
-                    time commitment<br>
-                    <textarea id="time" rows="2" cols="50"></textarea><br><br>
+                time commitment<br>
+                <textarea id="time" rows="2" cols="50"></textarea><br><br>
 
-                    Skill requirements<br>
-                    <textarea id="skill" rows="2" cols="50"></textarea><br><br>
+                Skill requirements<br>
+                <textarea id="skill" rows="2" cols="50"></textarea><br><br>
 
-                    Expected aquired skills<br>
-                    <textarea id="exp" rows="2" cols="50"></textarea><br><br>
+                Expected acquired skills<br>
+                <textarea id="exp" rows="2" cols="50"></textarea><br><br>
 
-                </fieldset><br>
+                <!--Message confirmation after form submission-->
+                <script>
+                    document.getElementById("newposition").onsubmit = function() {
+                        document.getElementById("confirmationMessage").style.display = "block";
+                        document.getElementById("name").value = ""; //this returns the input boxes to blank/default
+                        document.getElementById("desc").value = "";
+                        document.getElementById("skill").value = "";
+                        document.getElementById("time").value = "";
+                        document.getElementById("exp").value = "";
+                        return false;
+                    };
+                </script>
 
-                <button type="button" id="create" onclick="createPost()">Create new position</button>
-            </form>
-        
+            </fieldset><br>
+
+            <!-- Changed type="button" to "submit" in order to allow confirmation message to appear  -->
+            <button type="submit" id="create" onclick="createPost()">Create new position</button>
+        </form>
+
+        <!--POP UP thank you message confirmation after form submission-->
+        <p id="confirmationMessage" style="display:none;">
+            Position created succesfully!
+        </p>
+    
     </div>
 
     <!-- WEBSITE FOOTER -->
