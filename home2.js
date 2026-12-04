@@ -39,57 +39,105 @@ async function loadpositions() {
 
             let nameInput, skillInput, timeInput, descInput, expInput;
            edit.onclick = async function() {
+    //     // If we're not editing yet, turn the information into input fields
+    //     if (edit.textContent === "Edit position") {
 
-                // If we're not editing yet, turn the information into input fields
-                if (edit.textContent === "Edit position") {
+    //         nameInput = document.createElement("input");
+    //         nameInput.value = pos.name;
 
-                    nameInput = document.createElement("input");
-                    nameInput.value = pos.name;
+    //         descInput = document.createElement("textarea");
+    //         descInput.value = pos.description;
 
-                    skillInput = document.createElement("textarea");
-                    skillInput.value = pos.skill;
+    //         skillInput = document.createElement("textarea");
+    //         skillInput.value = pos.skill;
 
-                    timeInput = document.createElement("textarea");
-                    timeInput.value = pos.time;
+    //         timeInput = document.createElement("textarea");
+    //         timeInput.value = pos.time;
 
-                    descInput = document.createElement("textarea");
-                    descInput.value = pos.description;
+    //         expInput = document.createElement("textarea");
+    //         expInput.value = pos.experiance;
 
-                    expInput = document.createElement("textarea");
-                    expInput.value = pos.experiance;
+    //         // Replace each row's <p> with its matching editable field
+    //         name.replaceWith(nameInput);
+    //         wrapper1.querySelector(".description").querySelector("p").replaceWith(descInput);
+    //         wrapper2.querySelector(".description").querySelector("p").replaceWith(skillInput);
+    //         wrapper3.querySelector(".description").querySelector("p").replaceWith(timeInput);
+    //         wrapper4.querySelector(".description").querySelector("p").replaceWith(expInput);
 
-                    // Replace the existing information with editable fields
-                    name.replaceWith(nameInput);
-                    wrapper1.querySelector(".description").querySelector("p").replaceWith(skillInput);
-                    wrapper2.querySelector(".description").querySelector("p").replaceWith(timeInput);
-                    wrapper3.querySelector(".description").querySelector("p").replaceWith(descInput);
-                    wrapper4.querySelector(".description").querySelector("p").replaceWith(expInput);
+    //         edit.textContent = "Save changes";
 
-                    edit.textContent = "Save changes";
+    //     } else {
+    //         // PUT request to update this specific position using pos.id
+    //         const response = await fetch("http://localhost:3000/posts/" + pos.id, {
+    //             method: "PUT",
+    //             headers: { "Content-Type": "application/json" },
+    //             body: JSON.stringify({
+    //                 name: nameInput.value.trim(),
+    //                 skill: skillInput.value.trim(),
+    //                 time: timeInput.value.trim(),
+    //                 description: descInput.value.trim(),
+    //                 experiance: expInput.value.trim()
+    //             })
+    //         });
 
-                } else {
+    //         if (response.ok) {
+    //             loadpositions();
+    //         } else {
+    //             console.log("Could not update position");
+    //         }
+    //     }
+    // };
 
-                    // PUT request to update the existing position
-                    console.log(pos.id);
-                    const response = await fetch("http://localhost:3000/posts/" + 1, {
-                        method: "PUT",
-                        headers: { "Content-Type": "application/json" },
-                        body: JSON.stringify({
-                            name: nameInput.value.trim(),
-                            skill: skillInput.value.trim(),
-                            time: timeInput.value.trim(),
-                            description: descInput.value.trim(),
-                            experiance: expInput.value.trim()
-                        })
-                    });
+    edit.onclick = async function() {
+    // If we're not editing yet, turn the information into input fields
+    if (edit.textContent === "Edit position") {
 
-                    if (response.ok) {
-                        loadpositions();
-                    } else {
-                        console.log("Could not update position");
-                    }
-                }
-            };
+        nameInput = document.createElement("input");
+        nameInput.value = pos.name;
+
+        descInput = document.createElement("textarea");
+        descInput.value = pos.description;
+
+        skillInput = document.createElement("textarea");
+        skillInput.value = pos.skill;
+
+        timeInput = document.createElement("textarea");
+        timeInput.value = pos.time;
+
+        expInput = document.createElement("textarea");
+        expInput.value = pos.experiance;
+
+        // Replace each row's <p> with its matching editable field
+        name.replaceWith(nameInput);
+        wrapper1.querySelector(".description").querySelector("p").replaceWith(descInput);
+        wrapper2.querySelector(".description").querySelector("p").replaceWith(skillInput);
+        wrapper3.querySelector(".description").querySelector("p").replaceWith(timeInput);
+        wrapper4.querySelector(".description").querySelector("p").replaceWith(expInput);
+
+        edit.textContent = "Save changes";
+
+    } else {
+        // PUT request to update this specific position using pos.id
+        const response = await fetch("http://localhost:3000/posts/" + pos.id, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                name: nameInput.value.trim(),
+                skill: skillInput.value.trim(),
+                time: timeInput.value.trim(),
+                description: descInput.value.trim(),
+                experiance: expInput.value.trim()
+            })
+        });
+
+        if (response.ok) {
+            loadpositions();
+        } else {
+            console.log("Could not update position");
+        }
+    }
+};
+}
             del.onclick = async function(){
             //quick doubble check to make sure they didnt missclick
                 if (!confirm("Delete this profile?")) return;
@@ -126,7 +174,7 @@ async function loadpositions() {
             `;
             wrapper4.innerHTML = `
             <div class = "description" id = "desc3-expect-f">
-                <span>expected aquired skills</span>
+                <span>expected acquired skills</span>
             </div>
             `;
 
