@@ -2,12 +2,21 @@ const express = require('express');
 const cors = require('cors');
 
 const { MongoClient } = require('mongodb');
-const client = new MongoClient('mongodb://127.0.0.1:27017');
+// const client = new MongoClient('mongodb://127.0.0.1:27017');
+
+// MongoDB Atlas connection string
+const uri = 'mongodb+srv://sed2115_final_proj:hungerlinkmongodb23248@cluster0.3vgpp09.mongodb.net/hungerlink';
+const client = new MongoClient(uri, {
+  serverSelectionTimeoutMS: 5000,
+});
+//
+
 const db = client.db('blog');
 const posts = db.collection('posts');
 
 const app = express();
-const PORT = 3000;
+// const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 // Middleware
 app.use(cors()); // Allows requests from your client
@@ -49,8 +58,8 @@ app.put('/posts/:id', async(req, res) => {
   const { name, skill,time, description, experiance } = req.body;
 
   const result = await posts.replaceOne(
-  { id: id },
-  { id:id, name, skill,time, description, experiance }
+    { id: id },
+    { id:id, name, skill,time, description, experiance }
   );
   if (result.matchedCount === 0) {
     return res.status(404).json({ message: 'Post not found' });
