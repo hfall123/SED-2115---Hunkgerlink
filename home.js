@@ -17,7 +17,7 @@ function fullstar(star) {
 }
 
 
-// DROPDWN SELECTS on POSITION CARDS
+// DROPDOWN SELECTS on POSITION CARDS
 function toggleDropdown(descId, listId) {
     const header = document.getElementById(descId);
     const list = document.getElementById(listId);
@@ -43,7 +43,7 @@ async function loadpositions() {
 
     try {
         const response = await fetch("/posts");
-        //if it doesnt sucseed, it lets the user know that somethign went wrong
+        //if it doesnt succeed, it lets the user know that something went wrong
         if (!response.ok) {
             console.log("couldnt get positiotns");
             return;
@@ -58,7 +58,7 @@ async function loadpositions() {
             return;
         }
 
-        //makes the friend card and fills it out with the information that the user gives
+        //makes the position card and fills it out with the information that the user gives
         content.forEach(function(pos) {
             const favourites = document.getElementById("favourites");
             const card = document.createElement("div");
@@ -88,40 +88,40 @@ async function loadpositions() {
 
 
             wrapper1.innerHTML = `
-            <div class="dropdown-box">
-                <div class="description">
-                    <span>Role Description</span>
-                    <span class="arrow">▾</span>
+                <div class="dropdown-box">
+                    <div class="description">
+                        <span>Role Description</span>
+                        <span class="arrow">▾</span>
+                    </div>
+                    <ul style="display:none; margin-top:8px; padding-left:24px;"></ul>
                 </div>
-                <ul style="display:none; margin-top:8px; padding-left:24px;"></ul>
-            </div>
             `;
             wrapper2.innerHTML = `
-            <div class="dropdown-box">
-                <div class="description">
-                    <span>Skill Requirements</span>
-                    <span class="arrow">▾</span>
+                <div class="dropdown-box">
+                    <div class="description">
+                        <span>Skill Requirements</span>
+                        <span class="arrow">▾</span>
+                    </div>
+                    <ul style="display:none; margin-top:8px; padding-left:24px;"></ul>
                 </div>
-                <ul style="display:none; margin-top:8px; padding-left:24px;"></ul>
-            </div>
             `;
             wrapper3.innerHTML = `
-            <div class="dropdown-box">
-                <div class="description">
-                    <span>Time Commitment</span>
-                    <span class="arrow">▾</span>
+                <div class="dropdown-box">
+                    <div class="description">
+                        <span>Time Commitment</span>
+                        <span class="arrow">▾</span>
+                    </div>
+                    <ul style="display:none; margin-top:8px; padding-left:24px;"></ul>
                 </div>
-                <ul style="display:none; margin-top:8px; padding-left:24px;"></ul>
-            </div>
             `;
             wrapper4.innerHTML = `
-            <div class="dropdown-box">
-                <div class="description">
-                    <span>Expected Acquired Skills</span>
-                    <span class="arrow">▾</span>
+                <div class="dropdown-box">
+                    <div class="description">
+                        <span>Expected Acquired Skills</span>
+                        <span class="arrow">▾</span>
+                    </div>
+                    <ul style="display:none; margin-top:8px; padding-left:24px;"></ul>
                 </div>
-                <ul style="display:none; margin-top:8px; padding-left:24px;"></ul>
-            </div>
             `;
             const desc1 = "desc-" + pos.id + "-role";
             const desc2 = "desc-" + pos.id + "-skill";
@@ -140,20 +140,20 @@ async function loadpositions() {
                 [wrapper4, desc4, list4]
             ];
 
-[wrapper1, wrapper2, wrapper3, wrapper4].forEach(function(wrapper) {
-    const header = wrapper.querySelector(".description");
-    const contentList = wrapper.querySelector("ul");
+            [wrapper1, wrapper2, wrapper3, wrapper4].forEach(function(wrapper) {
+                const header = wrapper.querySelector(".description");
+                const contentList = wrapper.querySelector("ul");
 
-    header.onclick = function() {
-        if (contentList.style.display === "none") {
-            contentList.style.display = "block";
-            header.classList.add("open");
-        } else {
-            contentList.style.display = "none";
-            header.classList.remove("open");
-        }
-    };
-});
+                header.onclick = function() {
+                    if (contentList.style.display === "none") {
+                        contentList.style.display = "block";
+                        header.classList.add("open");
+                    } else {
+                        contentList.style.display = "none";
+                        header.classList.remove("open");
+                    }
+                };
+            });
 
             
             const name = document.createElement("h2");
@@ -171,7 +171,7 @@ async function loadpositions() {
 
             const info = document.createElement("p");
 
-            //puts the info on the card
+            //puts the info on the position cards
             wrapper1.querySelector("ul").textContent = pos.description;
             wrapper2.querySelector("ul").textContent = pos.skill;
             wrapper3.querySelector("ul").textContent = pos.time;
@@ -220,11 +220,11 @@ async function loadpositions() {
             starF.innerHTML = "<img src='photos/starfull.png' style='height:20px; width:20px;'>";
 
             starF.onclick = function() {
-                // Hide the favourite card
+                // Hides the favourite card
                 cardF.style.display = "none";
-                // Reset the original star
+                // Resets the original star
                 star.innerHTML = "<img src='photos/star.png' style='height:20px;width:20px;'>";
-                // Reset the favourite star
+                // Resets the favourite star
                 starF.innerHTML = "<img src='photos/star.png' style='height:20px;width:20px;'>";
             };
 
@@ -240,9 +240,9 @@ async function loadpositions() {
             };
         });
     } catch (error) {
-        //throws an error message for if it cant connect to the server
+        //throws an error message if it cant connect to the server
         console.log("couldnt connect to server");
     }
 }
-//calls the function
+//calls the function to display the positions
 loadpositions();
