@@ -1,12 +1,13 @@
 <html lang="en">
 
+<!-- Linking style sheet for website layout -->
 <head>
     <meta charset="UTF-8">
     <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body style="background-color: rgb(234, 240, 232);">
-
+    <!--TITLE BAR-->
     <div style="display: flex;background-color: rgb(255, 255, 255);align-items: center;gap: 0px;padding: -25px 10px 10px;height:80px;width:100%;margin:5px -15px;margin-top:-41px;box-sizing: border-box;">
         <span>
             <h2 style="display:inline;">&ensp;&ensp;HungerLink</h2>
@@ -33,6 +34,7 @@
     <div style="padding: 14px;"></div>
     <!---->
 
+    <!-- Navigates back to the Volunteer Home page -->
     <button class="nav-btn" onclick="window.location.href='index.html'">⬅ Back to Positions</button>
 
     <!--Application form box-->
@@ -41,7 +43,7 @@
 
         <h1 id="apply-heading">Apply to position</h1>
 
-        <!--when apply button is clicked it opens the apply.html and displays the apply to + the position name-->
+        <!--when the apply button is clicked it opens the apply.html and displays the applications form-->
         <script>
             document.getElementById("apply-heading").textContent = "Apply to " + (new URLSearchParams(location.search).get("pos") || "a position");
         </script>
@@ -79,10 +81,9 @@
                     Prefered Language:<br>
                     <select name="educationLevel" id="grade(year)">
                         <option value="select">select</option>
-                        <option value="highschool">Highschool</option>
-                        <option value="college">College</option>
-                        <option value="university">university</option>
-                        <option value="other">Other</option>
+                        <option value="English">English</option>
+                        <option value="French">French</option>
+                        <option value="Both">French</option>
                     </select><br><br>
                     
                     <!--Message confirmation after form submission-->
