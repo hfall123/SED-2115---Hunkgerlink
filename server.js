@@ -2,14 +2,12 @@ const express = require('express');
 const cors = require('cors');
 
 const { MongoClient } = require('mongodb');
-// const client = new MongoClient('mongodb://127.0.0.1:27017');
 
 // MongoDB Atlas connection string
 const uri = 'mongodb+srv://sed2115_final_proj:hungerlinkmongodb23248@cluster0.3vgpp09.mongodb.net/hungerlink';
 const client = new MongoClient(uri, {
   serverSelectionTimeoutMS: 5000,
 });
-//
 
 const db = client.db('blog');
 const posts = db.collection('posts');
