@@ -13,7 +13,6 @@ const db = client.db('blog');
 const posts = db.collection('posts');
 
 const app = express();
-// const PORT = 3000;
 const PORT = process.env.PORT || 3000;
 
 // Middleware
