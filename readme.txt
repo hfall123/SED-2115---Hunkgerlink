@@ -20,4 +20,4 @@ how to set up our website:
     step 8 - once you have installed express, type "node server.js" into the terminal and press enter
      ->becuase this is unzipped, you might have to go down a folder by typing "cd "project 1"" into the terminal
 
-    step 9 - open the file "home.html" and it shoudl take you to the home page
+    step 9 - open the file "index.html" and it should take you to the home page
