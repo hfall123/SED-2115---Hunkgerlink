@@ -42,7 +42,7 @@ async function loadpositions() {
     const list = document.getElementById("positionlist");
 
     try {
-        const response = await fetch("http://localhost:3000/posts/");
+        const response = await fetch("/posts");
         //if it doesnt sucseed, it lets the user know that somethign went wrong
         if (!response.ok) {
             console.log("couldnt get positiotns");
