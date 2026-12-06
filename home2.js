@@ -3,7 +3,7 @@ async function loadpositions() {
 
     try {
         const response = await fetch("/posts");
-        //if it doesnt sucseed, it lets the user know that somethign went wrong
+        //if it doesnt succeed, it lets the user know that something went wrong
         if (!response.ok) {
             console.log("couldnt get positiotns");
             return;
@@ -18,7 +18,7 @@ async function loadpositions() {
             return;
         }
 
-        //makes the friend card and fills it out with the information that the user gives
+        //makes the position card and fills it out with the information that the user gives
         content.forEach(function(pos) {
             const card = document.createElement("div");
             card.className = "position";
@@ -89,7 +89,7 @@ async function loadpositions() {
             };
             
             del.onclick = async function(){
-            //quick doubble check to make sure they didnt missclick
+                //quick double check to make sure they didnt missclick
                 if (!confirm("Delete this profile?")) return;
 
                 //delete request to remove the profile.
@@ -97,7 +97,7 @@ async function loadpositions() {
                     method: "DELETE"
                 });
 
-                //checks if they actually want to delete it an dif they do, delete it
+                //checks if they actually want to delete it, then deletes it if they do
                 if (result.ok) {
                     console.log("position deleted")
                 } else {
@@ -108,24 +108,24 @@ async function loadpositions() {
             }
 
             wrapper1.innerHTML = `
-            <div class = "description" id = "desc3-expect-f" >
-                <span>role description</span>
-            </div>
+                <div class = "description" id = "desc3-expect-f" >
+                    <span>role description</span>
+                </div>
             `;
             wrapper2.innerHTML = `
-            <div class = "description" id = "desc3-expect-f" >
-                <span>skill requirements</span>
-            </div>
+                <div class = "description" id = "desc3-expect-f" >
+                    <span>skill requirements</span>
+                </div>
             `;
             wrapper3.innerHTML = `
-            <div class = "description" id = "desc3-expect-f">
-                <span>time commitment</span>
-            </div>
+                <div class = "description" id = "desc3-expect-f">
+                    <span>time commitment</span>
+                </div>
             `;
             wrapper4.innerHTML = `
-            <div class = "description" id = "desc3-expect-f">
-                <span>expected acquired skills</span>
-            </div>
+                <div class = "description" id = "desc3-expect-f">
+                    <span>expected acquired skills</span>
+                </div>
             `;
 
             
@@ -140,8 +140,6 @@ async function loadpositions() {
             const experiance = document.createElement("p");
             experiance.textContent = pos.experiance;
             
-            
-
             const info = document.createElement("p");
 
             //puts the info on the card
@@ -154,9 +152,9 @@ async function loadpositions() {
             list.appendChild(card);
         });
     } catch (error) {
-        //throws an error message for if it cant connect to the server
+        //throws an error message if it cant connect to the server
         console.log("couldnt connect to server");
     }
 }
-//calls the function
+//calls the function to display the positions
 loadpositions();
