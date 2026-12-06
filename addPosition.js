@@ -1,5 +1,4 @@
 // Create a new post
-
 async function createPost() {
   let rolename = document.getElementById("name").value;
   let skill = document.getElementById("skill").value;
@@ -22,13 +21,11 @@ async function createPost() {
   });
 
   const newPost = await response.json();
-  //this redirects the recruiter back to the 
+  //this redirects the user back to the recruiter after the create new position button is clicked
   window.location.href = "home2.html";
   console.log("Server response:", newPost);
   console.log('Created:', newPost);
 }
-
-
 
 // Get all posts
 async function getPosts() {
@@ -46,9 +43,6 @@ async function getPostById() {
   const post = await response.json();
   console.log('Single post:', post);
 }
-
-
-
 
 // Update a post using PUT
 async function updatePost() {
@@ -69,7 +63,6 @@ async function updatePost() {
   const updatedPost = await response.json();
   console.log('Updated:', updatedPost);
 }
-
 
 // Delete a post by ID
 async function deletePost() {
